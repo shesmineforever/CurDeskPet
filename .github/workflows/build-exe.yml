@@ -14,6 +14,6 @@ jobs:
       - run: >
           pyinstaller --noconfirm --clean --onefile --windowed --name PetCursorStudio
           --collect-all tkinterdnd2 --collect-submodules pystray --hidden-import PIL._tkinter_finder
-          CurDeskPet30_3.py
+          CurDeskPet.py
       - uses: actions/upload-artifact@v4
         with: { name: PetCursorStudio, path: dist/PetCursorStudio.exe }
