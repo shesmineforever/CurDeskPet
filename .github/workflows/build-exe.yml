@@ -1,0 +1,19 @@
+# Optional: builds the .exe for you on GitHub (no Python needed on your PC).
+# Put this file at  .github/workflows/build-exe.yml  in a GitHub repo that also contains CurDeskPet30_3.py,
+# then open the repo's Actions tab -> "Build exe" -> Run workflow. Download the exe from the run's Artifacts.
+name: Build exe
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pyinstaller pillow pystray tkinterdnd2 miniaudio
+      - run: >
+          pyinstaller --noconfirm --clean --onefile --windowed --name PetCursorStudio
+          --collect-all tkinterdnd2 --collect-submodules pystray --hidden-import PIL._tkinter_finder
+          CurDeskPet30_3.py
+      - uses: actions/upload-artifact@v4
+        with: { name: PetCursorStudio, path: dist/PetCursorStudio.exe }
