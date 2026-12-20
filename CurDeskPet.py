@@ -116,7 +116,7 @@ ALLOWED_EXT = {".png", ".gif", ".webp", ".jpg", ".jpeg", ".bmp", ".apng"}
 CURSOR = "@cursor"
 DEFAULT_UPDATE_REPO = "shesmineforever/CurDeskPet"
 DEFAULT_PACK_REPO = "shesmineforever/Cloud-pet-packs"
-APP_VERSION = "2.0.0"          # must be >= the tag of your newest GitHub release; bump it whenever you publish one
+APP_VERSION = "2.2.0"          # must be >= the tag of your newest GitHub release; bump it whenever you publish one
 EFFECTS = ["hop", "spin", "shake", "flip", "jelly", "wiggle", "zoomies", "nod", "triple hop", "swing", "dizzy",
            "bow", "moonwalk", "shiver", "figure eight", "pendulum", "pop", "flip twice"]
 EFFECT_CHOICES = EFFECTS + ["random"]
